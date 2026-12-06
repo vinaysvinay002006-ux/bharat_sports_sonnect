@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Athlete Dashboard | Bharat Sports Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"
+            defer></script>
+</head>
+
+<body class="dashboard-body">
+
+    <nav class="navbar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+
+            <div>
+                <h2>BHARAT SPORTS CONNECT</h2>
+                <p>One Nation. One Athlete Support Network.</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('logout') }}"
+           class="logout-btn">Logout</a>
+
+    </nav>
+
+
+    <main class="dashboard-container">
+
+        <!-- Welcome section -->
+
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-label">ATHLETE DASHBOARD</p>
+
+                <h1>Welcome, {{ athlete['full_name'] }}!</h1>
+
+                <p>
+                    Your sporting journey starts here.
+                    Discover opportunities and grow your career.
+                </p>
+            </div>
+
+            <div class="athlete-avatar">
+                {{ athlete['full_name'][0] | upper }}
+            </div>
+
+        </section>
+
+
+        <!-- Athlete ID -->
+
+        <section class="athlete-id-card">
+
+            <div>
+                <p>YOUR DIGITAL ATHLETE ID</p>
+                <h2 id="athleteID">
+                    {{ athlete['athlete_id'] }}
+                </h2>
+
+                <span>BHARAT SPORTS CONNECT</span>
+            </div>
+
+            <button onclick="copyAthleteID()"
+                    class="copy-btn">
+                Copy ID
+            </button>
+
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Sport</span>
+                <h2>{{ athlete['sport'] }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Event</span>
+                <h2>{{ athlete['event'] }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Age</span>
+                <h2>{{ age }} Years</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Experience</span>
+                <h2>{{ athlete['experience'] }} Years</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Profile section -->
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h2>My Athlete Profile</h2>
+                <span class="status">Registered</span>
+            </div>
+
+            <div class="profile-grid">
+
+                <div>
+                    <label>Full Name</label>
+                    <p>{{ athlete['full_name'] }}</p>
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <p>{{ athlete['gender'] }}</p>
+                </div>
+
+                <div>
+                    <label>Mobile Number</label>
+                    <p>{{ athlete['mobile'] }}</p>
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <p>{{ athlete['email'] or 'Not provided' }}</p>
+                </div>
+
+                <div>
+                    <label>State</label>
+                    <p>{{ athlete['state'] }}</p>
+                </div>
+
+                <div>
+                    <label>District</label>
+                    <p>{{ athlete['district'] }}</p>
+                </div>
+
+                <div>
+                    <label>Competition Level</label>
+                    <p>{{ athlete['playing_level'] or 'Not provided' }}</p>
+                </div>
+
+                <div>
+                    <label>Personal Best</label>
+                    <p>{{ athlete['personal_best'] or 'Not provided' }}</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Profile completion -->
+
+        <section class="content-card">
+
+            <h2>Profile Completion</h2>
+
+            <div class="completion-info">
+                <span>Your profile progress</span>
+                <strong>{{ completion }}%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"
+                     style="width: {{ completion }}%">
+                </div>
+            </div>
+
+            <p class="small-text">
+                Complete your profile to help organizations
+                discover your sporting achievements.
+            </p>
+
+        </section>
+
+
+        <!-- Support requirements -->
+
+        <section class="content-card">
+
+            <h2>My Support Requirements</h2>
+
+            {% if support_list %}
+
+                <div class="support-list">
+
+                    {% for item in support_list %}
+
+                        <span class="support-tag">
+                            {{ item }}
+                        </span>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p>No support requirements selected.</p>
+
+            {% endif %}
+
+        </section>
+
+<!-- AI ATHLETE SUPPORT BUTTON -->
+
+<section class="content-card">
+
+    <h2>AI Athlete Support Assistant</h2>
+
+    <p>
+        Discover personalized recommendations for coaching,
+        scholarships, facilities and sports opportunities.
+    </p>
+
+    <a href="{{ url_for('support') }}"
+       class="support-link">
+
+        ✦ Get AI Support Recommendations
+
+    </a>
+
+</section>
+
+        <!-- Opportunities -->
+
+        <section class="opportunities-section">
+
+            <h2>Explore Opportunities</h2>
+
+            <p>Connect with the Indian sports ecosystem.</p>
+
+            <div class="opportunity-grid">
+
+                <div class="opportunity-card">
+                    <div class="opportunity-icon">🏅</div>
+                    <h3>Find a Coach</h3>
+                    <p>Discover professional sports coaches.</p>
+                    <span>Coming Soon</span>
+                </div>
+
+                <div class="opportunity-card">
+
+    <div class="opportunity-icon">🏅</div>
+
+    <h3>Find a Coach</h3>
+
+    <p>
+        Discover registered sports coaches
+        based on your sport and location.
+    </p>
+
+    <a href="{{ url_for('coaches') }}"
+       class="support-link">
+
+        Search Coaches
+
+    </a>
+    </div>
+    <a href="{{ url_for('coach_register') }}">
+        Register as a Coach
+    </a>
+
+
+
+                <div class="opportunity-card">
+                    <div class="opportunity-icon">📍</div>
+                    <h3>Sports Facilities</h3>
+                    <p>Find nearby grounds and academies.</p>
+                    <span>Coming Soon</span>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opportunity-icon">🤝</div>
+                    <h3>Find Sponsors</h3>
+                    <p>Connect with potential supporters.</p>
+                    <span>Coming Soon</span>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opportunity-icon">🏆</div>
+                    <h3>Competitions</h3>
+                    <p>Discover upcoming sports events.</p>
+                    <span>Coming Soon</span>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opportunity-icon">🩺</div>
+                    <h3>Medical Support</h3>
+                    <p>Explore sports healthcare resources.</p>
+                    <span>Coming Soon</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="dashboard-footer">
+        <h3>BHARAT SPORTS CONNECT</h3>
+
+        <p>
+            One Nation. One Athlete Support Network.
+        </p>
+
+        <p>© 2026 Bharat Sports Connect</p>
+    </footer>
+
+</body>
+</html>

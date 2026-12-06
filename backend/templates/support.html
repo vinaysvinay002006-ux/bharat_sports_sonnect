@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Athlete Support | Bharat Sports Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="support-body">
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">B</div>
+
+            <div>
+                <h2>BHARAT SPORTS CONNECT</h2>
+                <p>One Nation. One Athlete Support Network.</p>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="logout-btn">
+            Dashboard
+        </a>
+
+    </nav>
+
+
+    <main class="support-container">
+
+        <!-- Heading -->
+
+        <section class="support-header">
+
+            <div class="ai-symbol">✦</div>
+
+            <h1>AI Athlete Support System</h1>
+
+            <p>
+                Smart recommendations based on your
+                sporting profile and support requirements.
+            </p>
+
+        </section>
+
+
+        <!-- Athlete Details -->
+
+        <section class="support-profile">
+
+            <h2>Your Athlete Information</h2>
+
+            <div class="support-profile-grid">
+
+                <div>
+                    <label>Athlete Name</label>
+                    <p>{{ athlete['full_name'] }}</p>
+                </div>
+
+                <div>
+                    <label>Sport</label>
+                    <p>{{ athlete['sport'] }}</p>
+                </div>
+
+                <div>
+                    <label>Event</label>
+                    <p>{{ athlete['event'] }}</p>
+                </div>
+
+                <div>
+                    <label>Location</label>
+                    <p>
+                        {{ athlete['district'] }},
+                        {{ athlete['state'] }}
+                    </p>
+                </div>
+
+                <div>
+                    <label>Competition Level</label>
+                    <p>
+                        {{ athlete['playing_level'] or
+                           'Not specified' }}
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recommendation heading -->
+
+        <section class="recommendation-heading">
+
+            <h2>Your Recommended Support</h2>
+
+            <p>
+                The system has identified
+                {{ recommendations|length }}
+                support opportunities based on your profile.
+            </p>
+
+        </section>
+
+
+        <!-- Recommendation cards -->
+
+        <section class="recommendation-grid">
+
+            {% for item in recommendations %}
+
+            <article class="recommendation-card">
+
+                <div class="recommendation-top">
+
+                    <div class="recommendation-icon">
+                        {{ item.icon }}
+                    </div>
+
+                    <span class="priority">
+                        {{ item.priority }} Priority
+                    </span>
+
+                </div>
+
+                <span class="category">
+                    {{ item.category }}
+                </span>
+
+                <h3>{{ item.title }}</h3>
+
+                <p class="reason">
+                    {{ item.reason }}
+                </p>
+
+                <div class="recommendation-action">
+
+                    <strong>Recommended Action</strong>
+
+                    <p>{{ item.action }}</p>
+
+                </div>
+
+                {% if item.category == "Coaching" %}
+
+    <a href="{{ url_for('coaches') }}"
+       class="recommendation-btn"
+       style="display:block; text-align:center; text-decoration:none;">
+
+        Find a Suitable Coach
+
+    </a>
+
+{% else %}
+
+    <button
+        type="button"
+        class="recommendation-btn"
+        onclick="showRecommendation('{{ item.title }}')">
+
+        {{ item.next_step }}
+
+    </button>
+
+{% endif %}
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- Information -->
+
+        <section class="support-note">
+
+            <h3>How does this system work?</h3>
+
+            <p>
+                Your support recommendations are generated
+                by analysing your registered sport, location,
+                competition level and selected support requirements.
+            </p>
+
+            <p>
+                These are initial recommendations, not confirmed
+                scholarships, available facilities or verified
+                service providers.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <script>
+
+        function showRecommendation(title) {
+
+            alert(
+                title +
+                "\n\nThis feature will be connected to its " +
+                "respective service in the next development phase."
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>

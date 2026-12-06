@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Coaches | Bharat Sports Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="support-body">
+
+<nav class="navbar">
+
+    <div class="brand">
+        <div class="brand-icon">B</div>
+
+        <div>
+            <h2>BHARAT SPORTS CONNECT</h2>
+            <p>One Nation. One Athlete Support Network.</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="logout-btn">
+        Dashboard
+    </a>
+
+</nav>
+
+
+<main class="support-container">
+
+    <section class="support-header">
+
+        <h1>Smart Coach Connect</h1>
+
+        <p>
+            Find sports coaches based on your sport and location.
+        </p>
+
+    </section>
+
+
+    <!-- Search filters -->
+
+    <section class="coach-search-card">
+
+        <h2>Find Your Coach</h2>
+
+        <form method="GET" action="{{ url_for('coaches') }}">
+
+            <label>Sport</label>
+            <select name="sport" required>
+                <option value="{{ sport }}">{{ sport }}</option>
+                <option>Athletics</option>
+                <option>Volleyball</option>
+                <option>Cricket</option>
+                <option>Football</option>
+                <option>Badminton</option>
+                <option>Hockey</option>
+                <option>Kabaddi</option>
+                <option>Basketball</option>
+                <option>Swimming</option>
+            </select>
+
+            <label>State</label>
+            <input type="text" name="state"
+                   value="{{ state }}" required>
+
+            <label>District</label>
+            <input type="text" name="district"
+                   value="{{ district }}" required>
+
+            <button type="submit">SEARCH COACHES</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Search results -->
+
+    <section class="coach-results">
+
+        <h2>Available Registered Coaches</h2>
+
+        <p>
+            Matching coaches for {{ sport }} in
+            {{ district }}, {{ state }}.
+        </p>
+
+        {% if coaches %}
+
+            <div class="coach-grid">
+
+                {% for coach in coaches %}
+
+                    <div class="coach-card">
+
+                        <div class="coach-avatar">
+                            {{ coach['full_name'][0] | upper }}
+                        </div>
+
+                        <h3>{{ coach['full_name'] }}</h3>
+
+                        <span class="coach-sport">
+                            {{ coach['sport'] }} Coach
+                        </span>
+
+                        <div class="coach-details">
+
+                            <p>
+                                <strong>Experience:</strong>
+                                {{ coach['experience'] }} years
+                            </p>
+
+                            <p>
+                                <strong>Qualification:</strong>
+                                {{ coach['qualification'] or 'Not provided' }}
+                            </p>
+
+                            <p>
+                                <strong>Location:</strong>
+                                {{ coach['district'] }},
+                                {{ coach['state'] }}
+                            </p>
+
+                            <p>
+                                <strong>Availability:</strong>
+                                {{ coach['availability'] or 'Not provided' }}
+                            </p>
+
+                            <p>
+                                <strong>Verification:</strong>
+                                {{ coach['verification_status'] }}
+                            </p>
+
+                        </div>
+
+                        {% if coach['bio'] %}
+                            <p class="coach-bio">{{ coach['bio'] }}</p>
+                        {% endif %}
+
+                        <a class="coach-contact"
+                           href="mailto:{{ coach['email'] }}"
+                           {% if not coach['email'] %}
+                           onclick="return false;"
+                           {% endif %}>
+                            {% if coach['email'] %}
+                                Contact Coach by Email
+                            {% else %}
+                                Email Not Provided
+                            {% endif %}
+                        </a>
+
+                        {% if coach['mobile'] %}
+                            <a class="coach-phone"
+                               href="tel:{{ coach['mobile'] }}">
+                                Call {{ coach['mobile'] }}
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-coaches">
+
+                <h3>No matching coaches found</h3>
+
+                <p>
+                    Try another district or state, or invite
+                    a coach to register on our platform.
+                </p>
+
+                <a href="{{ url_for('coach_register') }}"
+                   class="coach-contact">
+                    Register as a Coach
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <div class="register-coach-link">
+        Are you a coach?
+
+        <a href="{{ url_for('coach_register') }}">
+            Register your coaching profile
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

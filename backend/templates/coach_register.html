@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coach Registration | Bharat Sports Connect</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="support-body">
+
+<nav class="navbar">
+    <div class="brand">
+        <div class="brand-icon">B</div>
+        <div>
+            <h2>BHARAT SPORTS CONNECT</h2>
+            <p>One Nation. One Athlete Support Network.</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="logout-btn">
+        Dashboard
+    </a>
+</nav>
+
+<main class="support-container">
+
+    {% if success %}
+
+    <section class="coach-form-card success-box">
+        <h2>Coach Registration Successful!</h2>
+        <p>Welcome, {{ coach_name }}!</p>
+        <h3>Your Coach ID</h3>
+        <h2>{{ coach_id }}</h2>
+        <p>Your profile is submitted for verification.</p>
+        <a href="{{ url_for('coach_register') }}">
+            Register Another Coach
+        </a>
+    </section>
+
+    {% else %}
+
+    <section class="support-header">
+        <h1>Coach Registration</h1>
+        <p>Join India's athlete support network.</p>
+    </section>
+
+    <section class="coach-form-card">
+
+        <h2>Enter Your Coaching Details</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('coach_register') }}">
+
+            <label>Full Name *</label>
+            <input type="text" name="full_name"
+                   placeholder="Enter coach name" required>
+
+            <label>Mobile Number *</label>
+            <input type="tel" name="mobile"
+                   pattern="[0-9]{10}"
+                   placeholder="10 digit mobile number" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter email">
+
+            <label>Sport Specialization *</label>
+            <select name="sport" required>
+                <option value="">Select Sport</option>
+                <option>Athletics</option>
+                <option>Volleyball</option>
+                <option>Cricket</option>
+                <option>Football</option>
+                <option>Badminton</option>
+                <option>Hockey</option>
+                <option>Kabaddi</option>
+                <option>Basketball</option>
+                <option>Swimming</option>
+                <option>Other</option>
+            </select>
+
+            <label>Years of Coaching Experience</label>
+            <input type="number" name="experience"
+                   min="0" max="60" value="0">
+
+            <label>Coaching Qualification</label>
+            <input type="text" name="qualification"
+                   placeholder="Example: NIS Diploma, Coaching Certificate">
+
+            <label>State *</label>
+            <input type="text" name="state"
+                   placeholder="Enter state" required>
+
+            <label>District *</label>
+            <input type="text" name="district"
+                   placeholder="Enter district" required>
+
+            <label>Availability</label>
+            <select name="availability">
+                <option value="">Select Availability</option>
+                <option>Full Time</option>
+                <option>Part Time</option>
+                <option>Weekends</option>
+                <option>Online Coaching</option>
+            </select>
+
+            <label>About Yourself</label>
+            <textarea name="bio" rows="4"
+                      placeholder="Describe your coaching experience and achievements"></textarea>
+
+            <button type="submit">REGISTER AS COACH</button>
+
+        </form>
+
+    </section>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>
